@@ -30,6 +30,11 @@ import routes from "./routes.js";
 
 const app = express();
 
+// Render proxies inbound HTTPS requests. Trust its single proxy hop so
+// request IP based rate limits distinguish real visitors instead of placing
+// every donor behind the shared proxy address into one limit bucket.
+app.set("trust proxy", 1);
+
 
 /* =========================================================
    PORT
